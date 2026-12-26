@@ -1,0 +1,6 @@
+code,frame,n,k,K,distance,distance_witness,error_set,operators,orthogonal,scalar_including_I,logical_failures,example_failure,max_detected_residual,min_failure_residual,backend_disagreements
+perfect5,IIIII,5,1,2,3,IZZIY,E1,56,55,1,0,,4.440892098500626e-16,,0
+perfect5,IIIII,5,1,2,3,IZZIY,all_weight_le_2,106,105,1,0,,4.440892098500626e-16,,0
+adapted6,IIIIII,6,2,4,2,IIZIZI,E1,79,78,1,0,,3.3306690738754696e-16,,0
+adapted6,IIIIII,6,2,4,2,IIZIZI,all_weight_le_2,154,146,1,7,IIYZII,3.3306690738754696e-16,0.9748754586746791,0
+adapted6,IIIIII,6,2,4,2,IIZIZI,all_paulis,4096,3840,16,240,IIYZII,3.3306690738754696e-16,0.974875458674679,0

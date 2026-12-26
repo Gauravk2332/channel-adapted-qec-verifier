@@ -1,0 +1,6 @@
+perfect5 IIIII E1 56 {'scalar': 1, 'orthogonal': 55} witness None
+perfect5 IIIII all_weight_le_2 106 {'scalar': 1, 'orthogonal': 105} witness None
+adapted6 IIIIII E1 79 {'scalar': 1, 'orthogonal': 78} witness None
+adapted6 IIIIII all_weight_le_2 154 {'scalar': 1, 'orthogonal': 146, 'logical': 7} witness IIYZII
+adapted6 IIIIII all_paulis 4096 {'scalar': 16, 'orthogonal': 3840, 'logical': 240} witness IIYZII
+Verified 4491 case/operator comparisons

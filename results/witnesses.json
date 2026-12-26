@@ -1,0 +1,25 @@
+[
+  {
+    "code": "adapted6",
+    "pauli": "IIYZII",
+    "weight": 2,
+    "commutator_nonzero": [
+      false,
+      false,
+      false,
+      false
+    ],
+    "stabilizer_membership": false,
+    "in_E1": false,
+    "in_literal_E2": true,
+    "E1_factors_if_E2": [
+      "IIIXII",
+      "IIYYII"
+    ],
+    "code_dimension": 4,
+    "scalar_real": 0.0,
+    "scalar_imag": 0.0,
+    "frobenius_residual_PEP_minus_scalar_P": 2.0,
+    "classification": "logical"
+  }
+]

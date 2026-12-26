@@ -1,0 +1,18 @@
+test_binary_commutation (test_verifier.Tests.test_binary_commutation) ... ok
+test_cli_frames (test_verifier.Tests.test_cli_frames)
+CLI reproduces the six-qubit result and rejects invalid input. ... ok
+test_codes (test_verifier.Tests.test_codes) ... ok
+test_e1_cardinality_and_e2_independent (test_verifier.Tests.test_e1_cardinality_and_e2_independent) ... ok
+test_frame_maps (test_verifier.Tests.test_frame_maps) ... ok
+test_invalid_generators (test_verifier.Tests.test_invalid_generators) ... ok
+test_perfect5 (test_verifier.Tests.test_perfect5) ... ok
+test_roundtrip (test_verifier.Tests.test_roundtrip) ... ok
+test_six_code_e1 (test_verifier.Tests.test_six_code_e1) ... ok
+test_six_code_negative_control (test_verifier.Tests.test_six_code_negative_control) ... ok
+test_tensor_vs_dense (test_verifier.Tests.test_tensor_vs_dense) ... ok
+test_valid_negative_control (test_verifier.Tests.test_valid_negative_control) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.503s
+
+OK
