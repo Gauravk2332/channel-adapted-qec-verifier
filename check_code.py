@@ -17,12 +17,13 @@ def main():
         p.error(f"--frame needs exactly {n} letters from I, H, R (one per qubit)")
     b=transform_basis(code_basis(c.generators),frame)
     errors={"E1":e1,"E2":e2,"weight1-correction":lambda n:pair_products(paulis_at_most(n,1)),"weight2-detection":lambda n:paulis_at_most(n,2)}[a.set](n)
-    counts=Counter(); failures=[]
+    counts=Counter(); failures=[]; disagreements=[]
     for e in sorted(errors):
         s=decode(e,n); k=c.classify(encode(relabel_error(s,frame)))
-        assert k==classify_matrix(s,b)[0],s
+        if k!=classify_matrix(s,b)[0]: disagreements.append(s)
         counts[k]+=1
         if k=="logical":failures.append(s)
     d,w=c.distance()
-    print(json.dumps(dict(n=n,k=c.k,distance=d,witness=relabel_error(w,frame) if w else None,frame=frame,error_set=a.set,operators=len(errors),counts=dict(counts),failures=failures,backend_disagreements=0),indent=2))
+    print(json.dumps(dict(n=n,k=c.k,distance=d,witness=relabel_error(w,frame) if w else None,frame=frame,error_set=a.set,operators=len(errors),counts=dict(counts),failures=failures,backend_disagreements=len(disagreements)),indent=2))
+    if disagreements: raise SystemExit(f"binary and matrix backends disagree on: {' '.join(disagreements)}")
 if __name__=="__main__":main()

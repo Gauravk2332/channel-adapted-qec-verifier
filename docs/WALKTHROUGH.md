@@ -28,4 +28,4 @@ Bars are counts of undetectable distinct operators, not error probabilities. The
 
 ## Next steps beyond this reproduction
 
-A separate physical-channel experiment would use full Kraus operators and a recovery map to measure fidelity under amplitude damping. Code construction and hardware validation are other possible extensions. None of those are demonstrated here.
+The [physical-channel check](PHYSICAL_CHANNEL.md) applies the real amplitude-damping Kraus operators and shows that the Knill–Laflamme condition is then met only approximately. Measuring fidelity would additionally need a recovery map; code construction and hardware validation are other possible extensions. None of those are demonstrated here.

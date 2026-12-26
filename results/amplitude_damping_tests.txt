@@ -1,0 +1,10 @@
+test_basis_invariance (test_amplitude_damping.Tests.test_basis_invariance) ... ok
+test_identity_channel (test_amplitude_damping.Tests.test_identity_channel) ... ok
+test_known_unencoded (test_amplitude_damping.Tests.test_known_unencoded) ... ok
+test_nonzero_actual_channel (test_amplitude_damping.Tests.test_nonzero_actual_channel) ... ok
+test_tp_and_independent_apply (test_amplitude_damping.Tests.test_tp_and_independent_apply) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.638s
+
+OK

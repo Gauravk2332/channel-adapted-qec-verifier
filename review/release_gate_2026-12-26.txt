@@ -1,0 +1,56 @@
+Release-gate rerun, 26 Dec 2026: fresh venv, Python 3.12.3, numpy 2.3.5, matplotlib 3.10.8, Linux x86_64
+
+$ python -B -m unittest -v
+test_basis_invariance (test_amplitude_damping.Tests.test_basis_invariance) ... ok
+test_identity_channel (test_amplitude_damping.Tests.test_identity_channel) ... ok
+test_known_unencoded (test_amplitude_damping.Tests.test_known_unencoded) ... ok
+test_nonzero_actual_channel (test_amplitude_damping.Tests.test_nonzero_actual_channel) ... ok
+test_tp_and_independent_apply (test_amplitude_damping.Tests.test_tp_and_independent_apply) ... ok
+test_binary_commutation (test_verifier.Tests.test_binary_commutation) ... ok
+test_cli_frames (test_verifier.Tests.test_cli_frames)
+CLI reproduces the six-qubit result and rejects invalid input. ... ok
+test_codes (test_verifier.Tests.test_codes) ... ok
+test_e1_cardinality_and_e2_independent (test_verifier.Tests.test_e1_cardinality_and_e2_independent) ... ok
+test_frame_maps (test_verifier.Tests.test_frame_maps) ... ok
+test_invalid_generators (test_verifier.Tests.test_invalid_generators) ... ok
+test_perfect5 (test_verifier.Tests.test_perfect5) ... ok
+test_roundtrip (test_verifier.Tests.test_roundtrip) ... ok
+test_six_code_e1 (test_verifier.Tests.test_six_code_e1) ... ok
+test_six_code_negative_control (test_verifier.Tests.test_six_code_negative_control) ... ok
+test_tensor_vs_dense (test_verifier.Tests.test_tensor_vs_dense) ... ok
+test_valid_negative_control (test_verifier.Tests.test_valid_negative_control) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.959s
+
+OK
+
+$ python -B run_experiment.py --out rerun  -> per_error.csv, summary.csv, summary.json, run log byte-identical to results/
+Verified 4491 case/operator comparisons
+$ amplitude_damping.py --out rerun  -> CSV, JSON, run log byte-identical to results/
+
+$ python -I review/independent_core_check.py results/per_error.csv
+perfect5 n 5 rank 4 k 1 K 2 stabilizer 16 logicals 48 distance 3 |E1| 56 |w<=2| 106
+  undetected weight<=2: []
+adapted6 n 6 rank 4 k 2 K 4 stabilizer 16 logicals 240 distance 2 |E1| 79 |w<=2| 154
+  undetected weight<=2: ['IIYZII', 'IIZIZI', 'IXIIIZ', 'IZIIYI', 'XIIIZI', 'XIZIII', 'ZYIIII']
+columns ['code', 'frame', 'error_set', 'pauli', 'weight', 'binary', 'matrix', 'scalar_real', 'scalar_imag', 'residual']
+rows 4491 checked 4491 mismatches 0 all keys covered True
+
+$ python -I review/independent_ad_check.py out.json  (matches results/amplitude_damping.json to about 1e-15)
+perfect5 0 full 3.57003091e-16 agg 3.57003091e-16 trunc 3.57003091e-16 tagg 3.57003091e-16 omit 6.72368035e-16 tp 0.0e+00
+perfect5 0.0001 full 1.249875e-07 agg 1.11797809e-06 trunc 1.249875e-09 tagg 5.58989041e-09 omit 2.49974999e-08 tp 3.3e-16
+perfect5 0.001 full 3.94889522e-06 agg 3.53376755e-05 trunc 1.24875031e-07 tagg 5.58737276e-07 omit 2.49750094e-06 tp 1.3e-15
+perfect5 0.01 full 0.000123753125 agg 0.00111248828 trunc 1.23753125e-05 tagg 5.5620112e-05 omit 0.000247509375 tp 1.1e-15
+perfect5 0.05 full 0.00132853911 agg 0.0121996719 trunc 0.000297070313 tagg 0.00136134719 omit 0.00594335938 tp 8.9e-16
+perfect5 0.1 full 0.00356745817 agg 0.0337225398 trunc 0.001128125 tagg 0.00529137533 omit 0.02259375 tp 4.4e-16
+perfect5 0.2 full 0.00905676543 agg 0.0914973399 trunc 0.00405 tagg 0.019840882 omit 0.0815 tp 7.8e-16
+adapted6 0 full 2.29806022e-16 agg 2.29806022e-16 trunc 2.29806022e-16 tagg 2.29806022e-16 omit 3.33852691e-16 tp 0.0e+00
+adapted6 0.0001 full 3.53482685e-07 agg 1.69539453e-06 trunc 3.53482685e-07 tagg 8.65897311e-07 omit 3.99942501e-08 tp 1.4e-15
+adapted6 0.001 full 1.1157996e-05 agg 5.35596419e-05 trunc 1.1157996e-05 tagg 2.73456412e-05 omit 3.99425337e-06 tp 1.3e-15
+adapted6 0.01 full 0.000346535179 agg 0.00167698139 trunc 0.000346535179 tagg 0.000853284864 omit 0.000394283675 tp 1.3e-15
+adapted6 0.05 full 0.00357214081 agg 0.0179612663 trunc 0.00357214081 tagg 0.00898573048 omit 0.00930210938 tp 1.0e-15
+adapted6 0.1 full 0.00910649165 agg 0.0482924828 trunc 0.00910649165 tagg 0.0235538364 omit 0.03458 tp 4.4e-16
+adapted6 0.2 full 0.0207492848 agg 0.124964581 trunc 0.0207492848 tagg 0.057000299 omit 0.11916 tp 7.8e-16
+
+CLI invalid inputs (wrong-length/lowercase/unknown frame letters, lowercase, noncommuting, dependent, unequal-length, identity-only generators, n=1, n=10, unknown --set, no generators) all exit with status 2 and a one-line usage error.
